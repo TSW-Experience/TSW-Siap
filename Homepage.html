@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIAP+MICROS — Monitoraggio ambientale dal 1925</title>
+
+
+
+<!-- ─── FONT ─────────────────────────────────────────────── -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/dmsans-1.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/dmsans-2.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/dmsans-3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/dmsans-4.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/dmsans-3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/dmsans-4.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/dmsans-3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/dmsans-4.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/dmsans-3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/dmsans-4.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root{
+  --blue:#163557;
+  --blue-deep:#0f1e2e;
+  --blue-soft:#1e4a75;
+  --blue-tint:#eef2f7;
+  --red:#c4223b;
+  --red-tint:#f9edef;
+  --bg:#f8f7f4;
+  --bg-alt:#ffffff;
+  --ink:#0f1e2e;
+  --muted:#6b7a8d;
+  --line:#e8e6e1;
+  --shadow-card:0 2px 12px rgba(22,53,87,.06);
+  --shadow-pop:0 24px 60px -20px rgba(22,53,87,.18);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --container:1320px;
+  --gutter:40px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-weight:400;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--red);color:#fff}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--red)}
+
+/* type */
+.display{font-weight:300;letter-spacing:-.025em;line-height:1.02;font-size:clamp(48px,7.4vw,96px);margin:0;text-wrap:balance}
+.h2{font-weight:300;letter-spacing:-.02em;line-height:1.05;font-size:clamp(36px,4.6vw,56px);margin:0;text-wrap:balance}
+.h3{font-weight:500;letter-spacing:-.01em;line-height:1.15;font-size:22px;margin:0}
+.lead{font-size:20px;color:var(--muted);max-width:60ch;line-height:1.55}
+.accent{color:var(--ink);transition:color .5s var(--ease) .5s}
+.in-view .accent{color:var(--red)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;font-weight:500;font-size:15px;letter-spacing:.01em;transition:all .25s var(--ease);border:1.5px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#0f2741;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--blue);color:var(--blue)}
+.btn-ghost:hover{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#a51c31}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* scroll-anim */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.15s}
+.reveal[data-delay="2"]{transition-delay:.3s}
+.reveal[data-delay="3"]{transition-delay:.45s}
+
+/* ─── NAV ─────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:100;width:100%;background:#fff;border-bottom:.5px solid #e8e6e1}
+.nav-row{max-width:none;display:flex;align-items:center;gap:32px;height:64px;padding:0 64px;margin:0;width:100%;position:relative}
+.nav-logo{flex:0 0 auto;display:flex;align-items:center}
+.nav-logo img{height:32px;width:auto;display:block}
+.nav-menu{display:flex;align-items:center;gap:28px;flex:1;margin-left:16px}
+.nav-item{position:relative}
+.nav-link{position:relative;font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:400;color:#0f1e2e;padding:6px 0;transition:color .2s var(--ease);display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer}
+.nav-link:hover{color:#163557}
+.nav-link .caret{display:inline-block;width:auto;height:auto;border:0;transform:none;font-size:10px;line-height:1;color:currentColor;transition:transform .25s var(--ease);margin-left:2px}
+.nav-link .caret::before{content:"▾"}
+.nav-link[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.nav-right{display:flex;align-items:center;gap:18px;margin-left:auto}
+.lang{display:inline-flex;align-items:center;gap:2px;font-family:"DM Sans",system-ui,sans-serif;font-size:14px;color:#6b7a8d;letter-spacing:.02em}
+.lang button{padding:6px 8px;border-radius:6px;color:#6b7a8d;font-size:14px;transition:color .2s,background .2s}
+.lang button.active{color:#0f1e2e;font-weight:500}
+.lang button:hover{color:#163557}
+.lang .sep{color:#6b7a8d;opacity:.4;padding:0 2px}
+.nav .btn-outline{border:1.5px solid #163557;color:#163557;background:transparent;border-radius:8px;padding:10px 20px;font-family:"DM Sans",system-ui,sans-serif;font-size:16px;font-weight:500;line-height:1;transition:all .2s var(--ease)}
+.nav .btn-outline:hover{background:#163557;color:#fff}
+
+/* backdrop */
+.nav-backdrop{position:fixed;inset:64px 0 0 0;background:rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:80}
+.nav-backdrop.open{opacity:1;pointer-events:auto}
+
+/* megamenu (Applicazioni — 3 colonne) */
+.mega-wrap{position:absolute;left:0;right:0;top:64px;padding:0 64px;pointer-events:none;z-index:90}
+.mega-wrap .container{max-width:none;margin:0;padding:0}
+.mega{background:#ffffff;border-radius:16px;box-shadow:0 8px 32px rgba(22,53,87,.10);padding:24px;opacity:0;transform:translateY(-8px);transition:all .25s var(--ease);pointer-events:none;border:.5px solid #e8e6e1;margin-top:8px}
+.mega.open{opacity:1;transform:none;pointer-events:auto}
+.mega-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:32px}
+.mega-col h4{margin:0 0 12px;font-family:"DM Sans",system-ui,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7a8d;font-weight:500}
+.mega-col ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.mega-col a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;font-family:"DM Sans",system-ui,sans-serif;font-size:14px;color:#0f1e2e;transition:all .2s var(--ease)}
+.mega-col a:hover{background:#f6f5f1;color:#163557}
+.mega-col a .mini-arr{opacity:0;transition:all .2s var(--ease);color:#163557}
+.mega-col a:hover .mini-arr{opacity:1;transform:translateX(2px)}
+.mega-feature{border:1px solid #c4223b;border-radius:8px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.mega-feature .tag{align-self:flex-start;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#c4223b;font-weight:500}
+.mega-feature h5{margin:0;font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#0f1e2e}
+.mega-feature p{margin:0;font-size:13px;color:#6b7a8d;line-height:1.5}
+.mega-feature .thumb{height:90px;border-radius:6px;background:
+  linear-gradient(135deg,rgba(22,53,87,.85),rgba(196,34,59,.6)),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 8px,rgba(255,255,255,0) 8px 16px);}
+.mega-feature .read{font-size:13px;color:#c4223b;font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-top:auto}
+
+/* simple dropdowns (Prodotti, Servizi) */
+.dropdown{position:absolute;top:100%;left:-12px;margin-top:8px;min-width:260px;background:#ffffff;border:.5px solid #e8e6e1;border-radius:12px;box-shadow:0 8px 32px rgba(22,53,87,.10);padding:16px;opacity:0;transform:translateY(-6px);transition:all .22s var(--ease);pointer-events:none;z-index:90}
+.dropdown.open{opacity:1;transform:none;pointer-events:auto}
+.dropdown ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.dropdown a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;font-family:"DM Sans",system-ui,sans-serif;font-size:14px;color:#0f1e2e;transition:all .2s var(--ease)}
+.dropdown a:hover{background:#f6f5f1;color:#163557}
+.dropdown a .mini-arr{opacity:0;color:#163557;transition:all .2s var(--ease)}
+.dropdown a:hover .mini-arr{opacity:1;transform:translateX(2px)}
+.dropdown.wide{min-width:320px}
+.dropdown .dd-feature{margin-top:12px;padding:12px;border-radius:8px;background:#eef2f7;border:0;display:flex;align-items:center;gap:12px}
+.dropdown .dd-feature .dd-badge{flex:0 0 auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#c4223b;color:#fff;padding:4px 8px;border-radius:999px;font-weight:500}
+.dropdown .dd-feature strong{font-weight:500;font-size:14px;color:#0f1e2e}
+.dropdown .dd-feature small{display:block;font-size:12px;color:#6b7a8d;margin-top:2px}
+
+/* ─── HERO (fullscreen video, 16px frame) ─────────────────────────────────────────────── */
+.hero{position:relative;padding:16px;height:calc(100vh - 64px);min-height:600px;overflow:hidden}
+.hero-frame{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#0f1e2e;box-shadow:0 30px 80px -30px rgba(15,30,46,.4)}
+.hero-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-frame::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(15,30,46,.55) 0%,rgba(15,30,46,.15) 30%,rgba(15,30,46,.2) 60%,rgba(15,30,46,.75) 100%),
+  linear-gradient(90deg,rgba(15,30,46,.45) 0%,rgba(15,30,46,0) 55%);pointer-events:none}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(40px,7vw,96px);color:#fff;max-width:1320px;margin:0 auto}
+.hero-eyebrow{margin-bottom:28px}
+.hero-eyebrow .eyebrow{color:#fff}
+.hero-eyebrow .eyebrow::before{background:#fff}
+.hero h1{margin:0 0 28px;color:#fff;max-width:18ch}
+.hero .lead{margin:0 0 40px;color:rgba(255,255,255,.85);max-width:54ch}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn-primary{background:#fff;color:var(--blue)}
+.hero .btn-primary:hover{background:rgba(255,255,255,.9);color:var(--blue)}
+.hero .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn-ghost:hover{background:#fff;color:var(--blue);border-color:#fff}
+.hero .accent{color:#fff}
+.hero.in-view .accent,.hero .reveal.in-view .accent{color:var(--red)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* ─── TRUST BAR ─────────────────────────────────────────────── */
+.trust{background:var(--blue);color:#fff;padding:64px 0 56px;overflow:hidden;position:relative}
+.trust-metrics{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:48px}
+.metric{display:flex;flex-direction:column;gap:6px;min-width:160px}
+.metric b{font-size:48px;font-weight:300;letter-spacing:-.02em;line-height:1;color:#fff}
+.metric b sup{font-size:18px;vertical-align:top;margin-left:4px;color:var(--red)}
+.metric span{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.04em}
+
+.trust-divider{height:.5px;background:rgba(255,255,255,.12);margin:0 0 24px}
+.trust-logos-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px}
+.logo-rail-mask{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-rail{display:flex;gap:48px;animation:rail 36s linear infinite;width:max-content}
+@keyframes rail{to{transform:translateX(-50%)}}
+.logo-pill{flex:0 0 auto;height:48px;padding:0 26px;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:500;letter-spacing:.02em;font-size:14px}
+.logo-pill::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)}
+
+/* ─── APPLICAZIONI ─────────────────────────────────────────────── */
+.section{padding:120px 0}
+.section-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:48px;margin-bottom:56px}
+.section-head .h2{max-width:18ch}
+.section-head .head-aside{font-size:18px;color:var(--muted);max-width:38ch;line-height:1.55}
+
+/* settori — primary navigation grid */
+.sector-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:80px}
+.sector-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:24px;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:all .3s var(--ease);cursor:pointer;text-align:left;overflow:hidden}
+.sector-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.sector-card.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sector-card.active .sector-icon{color:#fff}
+.sector-card.active .sector-meta{color:rgba(255,255,255,.7)}
+.sector-icon{color:var(--blue);transition:color .25s var(--ease)}
+.sector-card.active .sector-icon svg{stroke:#fff}
+.sector-body{display:flex;flex-direction:column;gap:4px}
+.sector-body h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.sector-meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sector-card .sector-arr{position:absolute;top:24px;right:24px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);transition:all .25s var(--ease)}
+.sector-card.active .sector-arr{border-color:rgba(255,255,255,.3);color:#fff}
+
+/* case history slider */
+.cases-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:24px}
+.cases-head h3{margin:0;font-size:24px;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+.cases-head h3 b{color:var(--red);font-weight:400}
+.cases-head .head-aside{font-size:13px;color:var(--muted)}
+
+.cases-slider-wrap{position:relative;margin:0 calc(var(--gutter) * -1)}
+.cases-slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px var(--gutter) 24px;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+.cases-slider::-webkit-scrollbar{display:none}
+.cases-slider.dragging{cursor:grabbing;scroll-snap-type:none}
+.cases-slider.dragging *{pointer-events:none;user-select:none}
+.case-card{position:relative;flex:0 0 395.104px;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#1a2c44;transition:transform .35s var(--ease),box-shadow .35s var(--ease);cursor:pointer;display:block;color:#fff}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(22,53,87,.3)}
+.case-card .img{position:absolute;inset:0;background-size:cover;background-position:center}
+.case-card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,46,.05) 0%,rgba(15,30,46,.05) 30%,rgba(15,30,46,.7) 60%,rgba(15,30,46,.94) 100%)}
+.case-card .chips{position:absolute;left:18px;right:18px;top:18px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.case-card .chip{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;font-weight:500;background:rgba(255,255,255,.92);color:var(--blue);backdrop-filter:blur(6px)}
+.case-card .chip.chip-sector{background:var(--red);color:#fff}
+.case-card .chip.chip-loc{background:rgba(255,255,255,.18);color:#fff;border:.5px solid rgba(255,255,255,.3)}
+.case-card .chip.chip-date{background:rgba(255,255,255,.18);color:#fff;border:.5px solid rgba(255,255,255,.3)}
+.case-card .meta{position:absolute;left:22px;right:22px;bottom:22px;color:#fff;display:flex;flex-direction:column;gap:10px;z-index:2}
+.case-card .meta h4{font-size:19px;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.22;color:#fff;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .meta p{margin:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .meta .read{font-size:13px;color:#fff;font-weight:500;display:inline-flex;align-items:center;gap:8px;margin-top:2px;transition:gap .25s var(--ease)}
+.case-card:hover .meta .read{gap:12px}
+.case-card .meta .read .arr{display:inline-block;color:var(--red)}
+
+.cases-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-right:var(--gutter)}
+.cases-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;transition:all .25s var(--ease)}
+.cases-nav button:hover{border-color:var(--blue);background:var(--blue);color:#fff}
+.cases-nav button:disabled{opacity:.35;cursor:not-allowed;border-color:var(--line);background:#fff;color:var(--muted)}
+.cases-nav button svg{display:block}
+
+.cases-cta{margin-top:24px;display:flex;justify-content:center}
+.cases-cta a{font-size:15px;color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:10px;border-bottom:1px solid var(--blue);padding-bottom:4px;transition:all .25s var(--ease)}
+.cases-cta a:hover{color:var(--red);border-color:var(--red);gap:14px}
+
+/* ─── COME LAVORIAMO ─────────────────────────────────────────────── */
+.process{background:var(--bg);padding:140px 0}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:64px 0 96px;position:relative}
+.stepper::before{content:"";position:absolute;left:6%;right:6%;top:54px;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px);z-index:0}
+.step{position:relative;z-index:1}
+.step .num{font-size:96px;font-weight:300;letter-spacing:-.04em;line-height:.9;color:rgba(22,53,87,.12);font-feature-settings:"tnum";margin-bottom:8px}
+.step .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin:8px 0 16px;box-shadow:0 0 0 4px var(--bg)}
+.step.active .dot{background:var(--red);box-shadow:0 0 0 4px var(--bg),0 0 0 8px rgba(196,34,59,.15)}
+.step h4{margin:0 0 8px;font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.step p{margin:0;font-size:14px;color:var(--muted);line-height:1.55;max-width:24ch}
+
+.process-photos{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.process-photo{border-radius:16px;aspect-ratio:16/10;position:relative;overflow:hidden;box-shadow:var(--shadow-card);background:#1a2c44}
+.process-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.process-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,46,0) 55%,rgba(15,30,46,.45) 100%);pointer-events:none}
+.process-photo .cap{position:absolute;left:20px;bottom:20px;color:#fff;font-size:13px;letter-spacing:.05em;background:rgba(15,30,46,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:8px}
+.process-photo.p1{background:
+  linear-gradient(180deg,rgba(15,30,46,0) 50%,rgba(15,30,46,.45) 100%),
+  linear-gradient(135deg,#7c8a7a 0%,#3d5040 60%,#1f2a23 100%)}
+.process-photo.p2{background:
+  linear-gradient(180deg,rgba(15,30,46,0) 50%,rgba(15,30,46,.45) 100%),
+  linear-gradient(135deg,#c2d3e0 0%,#6b8aab 50%,#2a4a6e 100%)}
+.process-photo svg.terrain{position:absolute;inset:0;width:100%;height:100%;opacity:.25;mix-blend-mode:multiply}
+
+/* ─── PRODOTTI ─────────────────────────────────────────────── */
+.products .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:all .3s var(--ease);position:relative}
+.product-card:hover{border-color:transparent;box-shadow:var(--shadow-pop);transform:translateY(-4px)}
+.product-card .pimg{aspect-ratio:4/3;position:relative;background:var(--blue-tint);overflow:hidden}
+.product-card .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.product-card .pimg::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 60%,rgba(22,53,87,.15),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(22,53,87,.04) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(90deg,rgba(22,53,87,.04) 0 1px,transparent 1px 24px)}
+.product-card .badges{position:absolute;top:16px;left:16px;display:flex;gap:6px;z-index:2}
+.product-card .badge{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:500}
+.badge-made{background:var(--blue);color:#fff}
+.badge-new{background:var(--red);color:#fff}
+.product-card .pbody{padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.product-card .ptype{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.product-card h3{font-size:24px;font-weight:400;letter-spacing:-.01em;margin:0;line-height:1.15;color:var(--ink)}
+.product-card .specs{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:6px}
+.product-card .specs li{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-top:10px;border-top:.5px solid var(--line)}
+.product-card .specs li b{color:var(--ink);font-weight:500;font-feature-settings:"tnum"}
+.product-card .feats{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.product-card .feats li{position:relative;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.5}
+.product-card .feats li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:1px;background:var(--red)}
+.product-card .psub{font-size:18px;color:var(--ink);margin:-6px 0 6px;font-weight:400;letter-spacing:-.005em}
+.product-card .pcta{margin-top:auto;padding-top:18px;border-top:.5px solid var(--line);font-size:14px;color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:gap .25s var(--ease)}
+.product-card:hover .pcta{gap:12px;color:var(--red)}
+.product-card .pcta .arr{transition:transform .25s var(--ease)}
+.product-card:hover .pcta .arr{transform:translateX(2px)}
+
+/* product silhouettes (placeholder graphics) */
+.silh{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);opacity:.5}
+
+.products-cta{margin-top:48px;display:flex;justify-content:center}
+.products-cta a{font-size:16px;color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:10px;border-bottom:1px solid var(--blue);padding-bottom:6px;transition:all .25s var(--ease)}
+.products-cta a:hover{color:var(--red);border-color:var(--red);gap:14px}
+
+/* ─── MEDIA + NEWS ─────────────────────────────────────────────── */
+.media{background:var(--bg);padding:120px 0}
+.media-press{background:#fff;border-radius:16px;padding:36px 40px;box-shadow:var(--shadow-card);margin-bottom:64px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.media-press .ml-left h4{margin:0 0 6px;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.media-press .ml-left p{margin:0;color:var(--muted);font-size:14px}
+.media-rail{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:flex-end}
+.media-logo{height:32px;padding:0 6px;display:flex;align-items:center;justify-content:center;color:#9aa6b4;font-weight:700;letter-spacing:.06em;font-size:18px;filter:grayscale(1);transition:all .25s var(--ease);font-family:"DM Sans"}
+.media-logo:hover{filter:none;color:var(--blue)}
+.media-logo.serif{font-family:Georgia,serif;font-style:italic;font-weight:400}
+
+.news-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:24px}
+.news-head h3{font-size:32px;font-weight:300;letter-spacing:-.02em;margin:0}
+.news-head a{font-size:14px;color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--blue);padding-bottom:4px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.news-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:all .3s var(--ease);display:flex;flex-direction:column}
+.news-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.news-card .nimg{aspect-ratio:16/10;background-size:cover;background-position:center;background-color:var(--blue-tint)}
+.news-card .nbody{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.news-card .nmeta{display:flex;gap:14px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.news-card .nmeta .cat{color:var(--red);font-weight:500}
+.news-card h4{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--ink);text-wrap:balance}
+.news-card .nlink{margin-top:auto;font-size:13px;color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+
+/* ─── CTA FINALE ─────────────────────────────────────────────── */
+.cta{background:var(--blue);color:#fff;padding:120px 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 80% at 80% 20%,rgba(196,34,59,.18),transparent 60%),
+  radial-gradient(40% 60% at 10% 90%,rgba(255,255,255,.04),transparent 60%);pointer-events:none}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative}
+.cta h2{font-size:clamp(40px,5vw,72px);font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0 0 28px;color:#fff;text-wrap:balance}
+.cta .lead{color:rgba(255,255,255,.7);margin-bottom:48px;max-width:48ch}
+.cta-contacts{display:grid;gap:20px}
+.contact-row{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:18px 0;border-top:.5px solid rgba(255,255,255,.15);align-items:center}
+.contact-row:last-child{border-bottom:.5px solid rgba(255,255,255,.15)}
+.contact-row .ck{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.contact-row .cv{font-size:17px;color:#fff}
+.contact-row .cv span{color:rgba(255,255,255,.6);font-size:14px}
+
+.form{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.14);border-radius:20px;padding:36px;backdrop-filter:blur(8px)}
+.form-row{display:grid;gap:16px;margin-bottom:16px}
+.form-row.cols{grid-template-columns:1fr 1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:14px 16px;font:inherit;font-size:15px;outline:none;transition:all .2s var(--ease);width:100%}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);background:rgba(255,255,255,.12)}
+.field select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='white' stroke-opacity='.6' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+.field select option{color:var(--ink)}
+.form-submit{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.form-submit .legal{font-size:12px;color:rgba(255,255,255,.5);max-width:24ch;line-height:1.4}
+
+/* ─── BANDA CENTENARIO (full section) ─────────────────────────────────────────────── */
+.heritage{background:var(--blue-deep);color:#fff;padding:120px 0;border-top:.5px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+.heritage::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 80% 20%,rgba(196,34,59,.18),transparent 60%),
+  radial-gradient(40% 50% at 10% 90%,rgba(255,255,255,.04),transparent 60%);pointer-events:none}
+.heritage-row{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center;position:relative;z-index:1}
+.heritage-left{display:flex;flex-direction:column;gap:32px}
+.heritage-logo{display:flex;align-items:flex-start}
+.heritage-logo img{height:160px;width:auto;filter:brightness(0) invert(1)}
+.heritage-text{font-size:18px;font-weight:300;letter-spacing:-.005em;color:rgba(255,255,255,.85);line-height:1.55;max-width:46ch}
+.heritage-text b{font-weight:500;color:#fff;font-size:22px;display:block;margin-bottom:8px;letter-spacing:-.01em}
+.heritage-text .span-yrs{color:var(--red);font-weight:500;letter-spacing:.04em}
+.heritage-cta{margin-top:8px;display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:4px;width:fit-content;transition:all .2s var(--ease)}
+.heritage-cta:hover{border-color:var(--red);color:#fff}
+.heritage-video{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s var(--ease);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.heritage-video:hover{transform:translateY(-3px)}
+.heritage-video img{width:100%;height:100%;object-fit:cover}
+.heritage-video .play{position:absolute;inset:0;display:grid;place-items:center}
+.heritage-video .play::after{content:"";width:88px;height:88px;border-radius:50%;background:#fff;display:block;box-shadow:0 0 0 14px rgba(255,255,255,.12)}
+.heritage-video .play::before{content:"";position:absolute;width:0;height:0;border-left:22px solid var(--blue-deep);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px;z-index:2}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer{background:var(--blue-deep);color:rgba(255,255,255,.6);padding:96px 0 32px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.foot-brand img{height:36px;margin-bottom:24px}
+.foot-brand p{margin:0;font-size:14px;color:rgba(255,255,255,.55);line-height:1.55;max-width:32ch}
+.foot-col h5{margin:0 0 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:500}
+.foot-col ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.foot-col a{font-size:14px;color:rgba(255,255,255,.7);transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-contact{font-size:14px;color:rgba(255,255,255,.7);line-height:1.7}
+.foot-contact b{color:#fff;font-weight:500}
+.foot-socials{display:flex;gap:10px;margin-top:14px}
+.foot-socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);transition:all .2s}
+.foot-socials a:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06)}
+
+.foot-bottom{border-top:.5px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;color:rgba(255,255,255,.4)}
+.foot-bottom a{color:rgba(255,255,255,.55)}
+.foot-bottom a:hover{color:#fff}
+
+/* ─── MOBILE ─────────────────────────────────────────────── */
+@media (max-width:1100px){
+  .sector-grid{grid-template-columns:repeat(3,1fr)}
+  .case-card{flex:0 0 calc((100% - var(--gutter) * 2 - 40px) / 2.5)}
+}
+@media (max-width:980px){
+  :root{--gutter:24px}
+  .nav-menu{display:none}
+  .cta-grid,.section-head,.product-grid,.news-grid,.footer-grid,.media-press,.process-photos,.heritage-row{grid-template-columns:1fr;gap:32px}
+  .sector-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .case-card{flex:0 0 78%}
+  .stepper{grid-template-columns:1fr 1fr;gap:32px}
+  .stepper::before{display:none}
+  .form-row.cols{grid-template-columns:1fr}
+  .hero{padding:12px;height:calc(100vh - 64px);min-height:520px}
+  .hero-content{padding:32px 28px}
+  .heritage{padding:80px 0}
+  .heritage-logo img{height:120px}
+  .section{padding:80px 0}
+  .display{font-size:48px}
+  .h2{font-size:36px}
+  .trust-metrics{justify-content:flex-start}
+  .metric{flex:1 1 45%;min-width:140px}
+  .metric b{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+<nav class="nav" id="nav">
+  <div class="nav-row">
+    <a href="#" class="nav-logo" aria-label="SIAP+MICROS — home">
+      <img src="assets/svg-2.svg" alt="SIAP+MICROS">
+    </a>
+    <div class="nav-menu">
+
+      <div class="nav-item" data-dd="applicazioni">
+        <button class="nav-link" id="trigApplicazioni" aria-expanded="false" aria-controls="mega">
+          Applicazioni <span class="caret" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="nav-item" data-dd="prodotti">
+        <button class="nav-link" id="trigProdotti" aria-expanded="false" aria-controls="ddProdotti">
+          Prodotti <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="dropdown wide" id="ddProdotti" role="region" aria-label="Prodotti">
+          <ul>
+            <li><a href="#prodotti">Stazioni meteorologiche<span class="mini-arr">→</span></a></li>
+            <li><a href="#prodotti">Sensori idrometrici<span class="mini-arr">→</span></a></li>
+            <li><a href="#prodotti">Boe oceanografiche<span class="mini-arr">→</span></a></li>
+            <li><a href="#prodotti">Datalogger e telemetria<span class="mini-arr">→</span></a></li>
+            <li><a href="#prodotti">Software e piattaforme<span class="mini-arr">→</span></a></li>
+          </ul>
+          <a class="dd-feature" href="#prodotti">
+            <span class="dd-badge">Novità</span>
+            <span><strong>SMarT CELLino</strong><small>Stazione compatta multi-parametro</small></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-dd="servizi">
+        <button class="nav-link" id="trigServizi" aria-expanded="false" aria-controls="ddServizi">
+          Servizi <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="dropdown" id="ddServizi" role="region" aria-label="Servizi">
+          <ul>
+            <li><a href="#process">Progettazione sistemi<span class="mini-arr">→</span></a></li>
+            <li><a href="#process">Installazione<span class="mini-arr">→</span></a></li>
+            <li><a href="#process">Manutenzione e assistenza<span class="mini-arr">→</span></a></li>
+            <li><a href="#process">Formazione<span class="mini-arr">→</span></a></li>
+            <li><a href="#process">Calibrazione e certificazione<span class="mini-arr">→</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item"><a class="nav-link" href="#">Azienda</a></div>
+      <div class="nav-item"><a class="nav-link" href="#news">News</a></div>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Lingua">
+        <button class="active" aria-pressed="true">IT</button><span class="sep">·</span>
+        <button>EN</button><span class="sep">·</span>
+        <button>ES</button>
+      </div>
+      <a href="#contatti" class="btn btn-outline">Contattaci</a>
+    </div>
+  </div>
+
+  <!-- megamenu Applicazioni — 3 colonne -->
+  <div class="mega-wrap" aria-hidden="true">
+    <div class="container">
+      <div class="mega" id="mega" role="region" aria-label="Applicazioni">
+        <div class="mega-grid">
+          <div class="mega-col">
+            <h4>Per settore</h4>
+            <ul>
+              <li><a href="#applicazioni" data-sector="meteo">Meteorologia<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni" data-sector="idro">Idrologia<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni" data-sector="oceano">Oceanografia<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni" data-sector="geo">Geologia<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni" data-sector="tele">Telecontrollo<span class="mini-arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4>Per target</h4>
+            <ul>
+              <li><a href="#applicazioni">Comuni e PA<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni">Protezione Civile<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni">Enti di ricerca<span class="mini-arr">→</span></a></li>
+              <li><a href="#applicazioni">Energia e industria<span class="mini-arr">→</span></a></li>
+            </ul>
+          </div>
+          <div class="mega-feature">
+            <span class="tag">In evidenza</span>
+            <div class="thumb"></div>
+            <h5>Rete meteo regionale Val d'Aosta</h5>
+            <p>87 stazioni in alta quota, dati in tempo reale per la sala operativa di Protezione Civile.</p>
+            <span class="read">Scopri →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── 01 HERO (fullscreen video, 16px frame) ─────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-frame">
+    <video src="assets/hero-video.mp4" autoplay="" muted="" loop="" playsinline=""></video>
+    <div class="hero-content" style="margin: 0px 125.122px 0px 0px">
+      <div class="reveal hero-eyebrow"><span class="eyebrow">Dal 1925 · Made in Italy</span></div>
+      <h1 class="display reveal">Monitoraggio <span class="accent" style="color: rgb(255, 255, 255); font-weight: 500">ambientale</span> chiavi&nbsp;in&nbsp;mano.</h1>
+      <p class="lead reveal" data-delay="1">Progettiamo, produciamo e installiamo sistemi su misura per comuni, enti pubblici, ricerca e protezione civile. Cento anni di misure che contano.</p>
+      <div class="hero-ctas reveal" data-delay="2">
+        <a class="btn btn-primary" href="#applicazioni">Scopri le applicazioni <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#contatti">Contattaci per un progetto</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── 02 TRUST BAR ─────────────────────────────────────────────── -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-metrics reveal">
+      <div class="metric"><b>+100•</b><span>Anni di esperienza · 1925–2026</span></div>
+      <div class="metric"><b>+50</b><span>Paesi raggiunti nel mondo</span></div>
+      <div class="metric"><b>IT</b><span>Made in Italy</span></div>
+      <div class="metric"><b>ISO</b><span>9001 · 14001 certificati</span></div>
+      <div class="metric"><b>PC</b><span>Partner Protezione Civile</span></div>
+    </div>
+
+    <div class="trust-divider"></div>
+    <div class="trust-logos-label">Hanno scelto SIAP+MICROS</div>
+    <div class="logo-rail-mask">
+      <div class="logo-rail">
+        <span class="logo-pill">Regione Lombardia</span>
+        <span class="logo-pill">ARPA Veneto</span>
+        <span class="logo-pill">Protezione Civile</span>
+        <span class="logo-pill">CNR</span>
+        <span class="logo-pill">ENEA</span>
+        <span class="logo-pill">Politecnico di Milano</span>
+        <span class="logo-pill">Università di Padova</span>
+        <span class="logo-pill">ENAV</span>
+        <!-- duplicate for seamless loop -->
+        <span class="logo-pill">Regione Lombardia</span>
+        <span class="logo-pill">ARPA Veneto</span>
+        <span class="logo-pill">Protezione Civile</span>
+        <span class="logo-pill">CNR</span>
+        <span class="logo-pill">ENEA</span>
+        <span class="logo-pill">Politecnico di Milano</span>
+        <span class="logo-pill">Università di Padova</span>
+        <span class="logo-pill">ENAV</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 03 APPLICAZIONI (settori + case history) ─────────────────────────────────────────────── -->
+<section class="section" id="applicazioni" style="background:#fff">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Le nostre applicazioni</span>
+        <h2 class="h2" style="margin-top:18px">Soluzioni per ogni <span class="accent">contesto ambientale</span>.</h2>
+      </div>
+      <p class="head-aside">Cinque settori, decine di progetti sul campo. Scegli un settore per esplorare le case history e i clienti che ci hanno scelto.</p>
+    </div>
+
+    <!-- Settori: navigation grid -->
+    <div class="sector-grid reveal" data-delay="1" role="tablist" aria-label="Settori applicativi">
+      <button class="sector-card active" data-sector="meteo" role="tab" aria-selected="true">
+        <span class="sector-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22a6 6 0 1 1 5.6-8.2A4 4 0 0 1 26 18a4 4 0 0 1-1 7.9H12a4 4 0 0 1 0-8z"></path>
+            <path d="M14 30v3M20 30v4M26 30v3"></path>
+          </svg>
+        </span>
+        <div class="sector-body">
+          <h3>Meteorologia</h3>
+          <span class="sector-meta">12 progetti · 4 paesi</span>
+        </div>
+        <span class="sector-arr" aria-hidden="true">→</span>
+      </button>
+
+      <button class="sector-card" data-sector="idro" role="tab" aria-selected="false">
+        <span class="sector-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6c4 6 8 11 8 16a8 8 0 1 1-16 0c0-5 4-10 8-16z"></path>
+            <path d="M16 22a4 4 0 0 0 4 4"></path>
+          </svg>
+        </span>
+        <div class="sector-body">
+          <h3>Idrologia</h3>
+          <span class="sector-meta">18 progetti · 6 paesi</span>
+        </div>
+        <span class="sector-arr" aria-hidden="true">→</span>
+      </button>
+
+      <button class="sector-card" data-sector="oceano" role="tab" aria-selected="false">
+        <span class="sector-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 22c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"></path>
+            <path d="M5 29c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"></path>
+            <circle cx="20" cy="13" r="3"></circle>
+          </svg>
+        </span>
+        <div class="sector-body">
+          <h3>Oceanografia</h3>
+          <span class="sector-meta">8 progetti · 3 paesi</span>
+        </div>
+        <span class="sector-arr" aria-hidden="true">→</span>
+      </button>
+
+      <button class="sector-card" data-sector="geo" role="tab" aria-selected="false">
+        <span class="sector-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 32L14 18l6 8 4-5 12 11z"></path>
+            <circle cx="28" cy="11" r="3"></circle>
+          </svg>
+        </span>
+        <div class="sector-body">
+          <h3>Geologia</h3>
+          <span class="sector-meta">6 progetti · 2 paesi</span>
+        </div>
+        <span class="sector-arr" aria-hidden="true">→</span>
+      </button>
+
+      <button class="sector-card" data-sector="tele" role="tab" aria-selected="false">
+        <span class="sector-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 26v8M14 34h12"></path>
+            <path d="M10 18a14 14 0 0 1 20 0"></path>
+            <path d="M14 22a8 8 0 0 1 12 0"></path>
+            <circle cx="20" cy="24" r="2"></circle>
+          </svg>
+        </span>
+        <div class="sector-body">
+          <h3>Telecontrollo</h3>
+          <span class="sector-meta">14 progetti · 5 paesi</span>
+        </div>
+        <span class="sector-arr" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <!-- Case history (slider orizzontale) -->
+    <div class="cases-head reveal" data-delay="1">
+      <h3>Case history</h3>
+      <span class="head-aside">Sei progetti dal campo · trascina o usa le frecce</span>
+    </div>
+
+    <div class="cases-slider-wrap reveal" data-delay="1">
+      <div class="cases-slider" id="casesSlider">
+        <a href="#" class="case-card" data-sector="meteo">
+          <div class="img" style="background-image:url(&quot;assets/photo-2.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Meteorologia</span>
+            <span class="chip chip-loc">Nuvolau (BL)</span>
+            <span class="chip chip-date">Nov 2022</span>
+          </div>
+          <div class="meta">
+            <h4>Meteomont: adeguamento tecnologico della rete alpina</h4>
+            <p>Manutenzione e upgrade tecnologico della rete Meteomont delle Truppe Alpine, attiva dal 1972 per la sicurezza dei reparti in ambiente montano innevato.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="case-card" data-sector="idro">
+          <div class="img" style="background-image:url(&quot;assets/photo-3.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Idrologia</span>
+            <span class="chip chip-loc">Etiopia</span>
+            <span class="chip chip-date">Feb 2014</span>
+          </div>
+          <div class="meta">
+            <h4>Stazioni idrologiche in Etiopia per la World Bank</h4>
+            <p>Fornitura e installazione di stazioni idrologiche finanziate dalla World Bank, a supporto dello sviluppo infrastrutturale del Paese.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="case-card" data-sector="oceano">
+          <div class="img" style="background-image:url(&quot;assets/photo-4.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Oceanografia</span>
+            <span class="chip chip-loc">Venezia, Ancona +14</span>
+            <span class="chip chip-date">2024</span>
+          </div>
+          <div class="meta">
+            <h4>Rete Ondametrica Nazionale: 16 boe per sorvegliare i mari italiani</h4>
+            <p>Progettazione, fornitura, installazione e manutenzione di 16 boe ondametriche di nuova concezione distribuite lungo tutte le coste italiane.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="case-card" data-sector="tele">
+          <div class="img" style="background-image:url(&quot;assets/photo-5.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Telecontrollo</span>
+            <span class="chip chip-loc">Toscana</span>
+          </div>
+          <div class="meta">
+            <h4>Telecontrollo idrico per il Consorzio 1 Toscana Nord</h4>
+            <p>Sistema di monitoraggio e telecontrollo per la gestione idrica di un territorio ad alto rischio alluvionale, con canali di bonifica sotto il livello del mare.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="case-card" data-sector="geo">
+          <div class="img" style="background-image:url(&quot;assets/photo-6.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Geologia</span>
+            <span class="chip chip-loc">Lasa (BZ)</span>
+            <span class="chip chip-date">2013–2015</span>
+          </div>
+          <div class="meta">
+            <h4>ALMOND-F: monitoraggio debris-flow al Torrente Gadria</h4>
+            <p>Sistema innovativo sviluppato con CNR-IRPI per il monitoraggio e l'allertamento precoce di fenomeni di debris-flow in contesti alpini ad alto rischio.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="case-card" data-sector="meteo">
+          <div class="img" style="background-image:url(&quot;assets/photo-7.jpg&quot;)"></div>
+          <div class="chips">
+            <span class="chip chip-sector">Meteorologia</span>
+            <span class="chip chip-loc">Italia</span>
+          </div>
+          <div class="meta">
+            <h4>METEOSOLAR Care: conformità normativa per il monitoraggio agrivoltaico</h4>
+            <p>Soluzione chiavi in mano per impianti agrivoltaici conforme al DM Agrivoltaico e alle Linee Guida ARPA, con strumentazione certificata Accredia e reportistica a valore legale.</p>
+            <span class="read">Scopri il progetto <span class="arr">→</span></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="cases-nav" aria-label="Navigazione case history">
+        <button type="button" id="casesPrev" aria-label="Caso precedente">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <button type="button" id="casesNext" aria-label="Caso successivo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cases-cta reveal" data-delay="2">
+      <a href="#">Vedi tutte le case history <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 COME LAVORIAMO ─────────────────────────────────────────────── -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Come lavoriamo</span>
+        <h2 class="h2" style="margin-top:18px">Dalla <span class="accent">progettazione</span> all'installazione.</h2>
+      </div>
+      <p class="head-aside">Un unico interlocutore per tutto il ciclo: niente subappalti, niente catene di fornitura. Solo il nostro team.</p>
+    </div>
+
+    <div class="stepper">
+      <div class="step active reveal">
+        <div class="num">01</div>
+        <div class="dot"></div>
+        <h4>Analisi del territorio</h4>
+        <p>Sopralluogo, studio idrografico, definizione dei punti di misura.</p>
+      </div>
+      <div class="step reveal" data-delay="1">
+        <div class="num">02</div>
+        <div class="dot"></div>
+        <h4>Progettazione su misura</h4>
+        <p>Ingegnerizzazione di sensori, datalogger e infrastruttura di rete.</p>
+      </div>
+      <div class="step reveal" data-delay="2">
+        <div class="num">03</div>
+        <div class="dot"></div>
+        <h4>Produzione e collaudo</h4>
+        <p>Costruzione interna in Italia. Test ambientali su ogni stazione.</p>
+      </div>
+      <div class="step reveal" data-delay="3">
+        <div class="num">04</div>
+        <div class="dot"></div>
+        <h4>Installazione e service</h4>
+        <p>Posa in alta quota, manutenzione preventiva, supporto continuo.</p>
+      </div>
+    </div>
+
+    <div class="process-photos">
+      <div class="process-photo p1 reveal">
+        <img src="assets/photo-1.jpg" alt="Installazione in alta quota">
+        <div class="cap">Installazione · Passo dello Stelvio · 2.758 m</div>
+      </div>
+      <div class="process-photo p2 reveal" data-delay="1">
+        <img src="assets/image-4.png" alt="Manutenzione linea">
+        <div class="cap">Manutenzione · Lago di Como · Tempo reale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 PRODOTTI ─────────────────────────────────────────────── -->
+<section class="section products" id="prodotti">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">I nostri prodotti</span>
+        <h2 class="h2" style="margin-top:18px">Tecnologia italiana per <span class="accent">misurare il mondo</span>.</h2>
+      </div>
+      <p class="head-aside">Strumentazione progettata, prodotta e calibrata internamente. Conformità WMO e robustezza certificata fino a –40°C.</p>
+    </div>
+
+    <div class="product-grid">
+      <a href="#" class="product-card reveal">
+        <div class="pimg">
+          <div class="badges"><span class="badge badge-made">Made in Italy</span></div>
+          <img src="assets/image-2.png" alt="e016 NanoSUM" onerror="this.style.display='none'">
+        </div>
+        <div class="pbody">
+          <span class="ptype">Sistema di acquisizione e comunicazione</span>
+          <h3>e016 NanoSUM</h3>
+          <ul class="feats">
+            <li>Modem 4G cat.1 integrato · Ultra-low power &lt; 0.4 mA</li>
+            <li>Interfacce MODBUS RS-485/232/422 e SDI-12</li>
+            <li>Operativo da −40°C a +80°C · Disponibile in IP68</li>
+          </ul>
+          <span class="pcta">Scopri il prodotto <span class="arr">→</span></span>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal" data-delay="1">
+        <div class="pimg">
+          <div class="badges"><span class="badge badge-made">Made in Italy</span></div>
+          <img src="assets/image-1.png" alt="Poseid1" onerror="this.style.display='none'">
+        </div>
+        <div class="pbody">
+          <span class="ptype">Boa di monitoraggio meteomarino</span>
+          <h3>Poseid1</h3>
+          <ul class="feats">
+            <li>Monitoraggio ondametrico, meteo e qualità dell'acqua</li>
+            <li>Doppia alimentazione: 4 pannelli solari 100W + 4 batterie LiFePO4 100Ah</li>
+            <li>Comunicazione IRIDIUM + GSM/UMTS/LTE · GPS integrato</li>
+          </ul>
+          <span class="pcta">Scopri il prodotto <span class="arr">→</span></span>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal" data-delay="2">
+        <div class="pimg">
+          <div class="badges"><span class="badge badge-made">Made in Italy</span></div>
+          <img src="assets/image-3.png" alt="t065 TX" onerror="this.style.display='none'">
+        </div>
+        <div class="pbody">
+          <span class="ptype">Sensore all-in-one</span>
+          <h3>t065 TX</h3>
+          <ul class="feats">
+            <li>Vento 2D, temperatura, umidità, pressione, radiazione solare</li>
+            <li>IP66 · Survival speed 90 m/s · Peso 1 kg</li>
+            <li>Protocolli MODBUS-RTU, SDI-12, NMEA · Alimentazione 10÷30 Vdc</li>
+          </ul>
+          <span class="pcta">Scopri il prodotto <span class="arr">→</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="products-cta reveal" data-delay="2">
+      <a href="#">Esplora il catalogo completo <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 MEDIA + NEWS ─────────────────────────────────────────────── -->
+<section class="media" id="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Dove parlano di noi</span>
+        <h2 class="h2" style="margin-top:18px">Cento anni di <span class="accent">storie da raccontare</span>.</h2>
+      </div>
+      <p class="head-aside">Dal TG1 al Corriere, dalla stampa locale ai magazine di settore: ecco le testate che ci hanno raccontato.</p>
+    </div>
+
+    <div class="media-press reveal">
+      <div class="ml-left">
+        <h4>Rassegna stampa</h4>
+        <p>Le ultime 6 testate · Aggiornato a maggio 2025</p>
+      </div>
+      <div class="media-rail" style="justify-content: flex-start">
+        <span class="media-logo">TG1</span>
+        <span class="media-logo serif">Corriere della Sera</span>
+        <span class="media-logo">SKY TG24</span>
+        <span class="media-logo serif">La Repubblica</span>
+        <span class="media-logo">RAI3</span>
+        <span class="media-logo serif">Il Sole 24 Ore</span>
+      </div>
+    </div>
+
+    <div class="news-head reveal">
+      <h3>Ultime notizie</h3>
+      <a href="#">Tutte le news <span class="arr">→</span></a>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card reveal">
+        <div class="nimg" style="background-image:url(&quot;assets/photo-8.jpg&quot;)"></div>
+        <div class="nbody">
+          <h4>Le boe ondametriche in contesti estremi: le sfide vincenti di SIAP+MICROS</h4>
+          <span class="nlink">Leggi l'articolo <span class="arr">→</span></span>
+        </div>
+      </article>
+      <article class="news-card reveal" data-delay="1">
+        <div class="nimg" style="background-image:url(&quot;assets/photo-9.jpg&quot;)"></div>
+        <div class="nbody">
+          <h4>Il museo della misura: nasce l'archivio storico di SIAP+MICROS</h4>
+          <span class="nlink">Leggi l'articolo <span class="arr">→</span></span>
+        </div>
+      </article>
+      <article class="news-card reveal" data-delay="2">
+        <div class="nimg" style="background-image:url(&quot;assets/image-6.png&quot;)"></div>
+        <div class="nbody">
+          <h4>SIAP+MICROS protagonista a Unomattina: la manutenzione della Rete Ondametrica Nazionale</h4>
+          <span class="nlink">Leggi l'articolo <span class="arr">→</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 07 CTA FINALE ─────────────────────────────────────────────── -->
+<section class="cta" id="contatti">
+  <div class="container">
+    <div class="cta-grid">
+      <div>
+        <div class="reveal"><span class="eyebrow" style="color:#fff">Iniziamo insieme</span></div>
+        <h2 class="reveal" data-delay="1">Hai un progetto di <span class="accent" style="color:#fff">monitoraggio</span>? Parliamone.</h2>
+        <p class="lead reveal" data-delay="2">Rispondiamo entro 24 ore. I nostri ingegneri valutano fattibilità, tempi e budget con un primo colloquio gratuito.</p>
+
+        <div class="cta-contacts reveal" data-delay="3">
+          <div class="contact-row">
+            <span class="ck">Telefono</span>
+            <span class="cv">+39 0438 491 411&nbsp;· lun–ven 9–18</span>
+          </div>
+          <div class="contact-row">
+            <span class="ck">Email</span>
+            <span class="cv">info@siapmicros.com</span>
+          </div>
+          <div class="contact-row">
+            <span class="ck">Sede</span>
+            <span class="cv">Via del Lavoro 1 · 31020 - San Fior (TV) - Italy</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" data-delay="1" onsubmit="event.preventDefault();this.querySelector('button[type=submit]').textContent='Inviato ✓'">
+        <div class="form-row cols">
+          <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" type="text" placeholder="Mario Rossi" required=""></div>
+          <div class="field"><label for="f-ente">Ente / azienda</label><input id="f-ente" type="text" placeholder="Comune di…" required=""></div>
+        </div>
+        <div class="form-row cols">
+          <div class="field">
+            <label for="f-type">Tipo di progetto</label>
+            <select id="f-type">
+              <option>Rete meteo idrologica</option>
+              <option>Monitoraggio acque</option>
+              <option>Qualità dell'aria</option>
+              <option>Sistema di allerta</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-mail">Email professionale</label><input id="f-mail" type="email" placeholder="nome@ente.it" required=""></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-msg">Messaggio (opzionale)</label><textarea id="f-msg" rows="3" placeholder="Raccontaci il contesto…"></textarea></div>
+        </div>
+        <div class="form-submit">
+          <span class="legal">Trattiamo i tuoi dati nel rispetto del GDPR. Nessun marketing automatico.</span>
+          <button type="submit" class="btn btn-red">Invia richiesta <span class="arr">→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BANDA CENTENARIO (full section) ─────────────────────────────────────────────── -->
+<section class="heritage" aria-label="100 anni SIAP+MICROS">
+  <div class="container heritage-row">
+    <div class="heritage-left">
+      <div class="heritage-logo reveal">
+        <img src="assets/svg-3.svg" alt="100 anni SIAP+MICROS · 1925–2025" style="width: 160px; height: 160px">
+      </div>
+      <div class="heritage-text reveal" data-delay="1">
+        <b>100 anni di misure che contano. <span class="span-yrs">1925—2025</span></b>
+        Dal primo barometro analogico alle reti IoT in alta quota: cento anni di ingegneria italiana al servizio dell'ambiente, della ricerca e della protezione civile.
+      </div>
+      <a class="heritage-cta reveal" data-delay="2" href="#">Scopri la nostra storia <span class="arr">→</span></a>
+    </div>
+    <a class="heritage-video reveal" data-delay="1" href="#" aria-label="Guarda il video celebrativo">
+      <img src="assets/image-5.png" alt="">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-brand">
+        <img src="assets/svg-1.svg" alt="SIAP+MICROS">
+        <p>Progettiamo, produciamo e installiamo sistemi di monitoraggio ambientale dal 1925. Made in Italy, in 50+ paesi.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Sitemap</h5>
+        <ul>
+          <li><a href="#applicazioni">Applicazioni</a></li>
+          <li><a href="#prodotti">Prodotti</a></li>
+          <li><a href="#process">Servizi</a></li>
+          <li><a href="#">Azienda</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#">Lavora con noi</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contatti</h5>
+        <p class="foot-contact">
+          <b>SIAP+MICROS S.p.A.</b><br>
+          Via dei Castagni 8<br>
+          20063 Cernusco s/N (MI)<br>
+          <br>
+          +39 02 9210 4810<br>
+          info@siapmicros.com
+        </p>
+      </div>
+      <div class="foot-col">
+        <h5>Social</h5>
+        <p class="foot-contact" style="margin:0">Aggiornamenti, casi studio e cantieri in tempo reale.</p>
+        <div class="foot-socials">
+          <a href="#" aria-label="LinkedIn">In</a>
+          <a href="#" aria-label="YouTube">Yt</a>
+          <a href="#" aria-label="Instagram">Ig</a>
+          <a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 1925—2026 SIAP+MICROS S.p.A. · P.IVA 03520550264&nbsp;· Cap. soc. €&nbsp;1.302.083</span>
+      <span><a href="#">Privacy</a> · <a href="#">Cookie</a> · <a href="#">Note legali</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JS ─────────────────────────────────────────────── -->
+<script>
+// IntersectionObserver for scroll-reveal
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in-view');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Nav dropdowns (mega + simple)
+const navEl=document.querySelector('.nav');
+const mega=document.getElementById('mega');
+const megaWrap=mega.closest('.mega-wrap');
+const ddProdotti=document.getElementById('ddProdotti');
+const ddServizi=document.getElementById('ddServizi');
+const trigApp=document.getElementById('trigApplicazioni');
+const trigPro=document.getElementById('trigProdotti');
+const trigSer=document.getElementById('trigServizi');
+
+const panels=[
+  {trig:trigApp, panel:mega, wrap:megaWrap},
+  {trig:trigPro, panel:ddProdotti, wrap:null},
+  {trig:trigSer, panel:ddServizi, wrap:null}
+];
+
+const backdrop=document.getElementById('navBackdrop');
+function syncBackdrop(){
+  const anyOpen=panels.some(p=>p.panel.classList.contains('open'));
+  if(backdrop) backdrop.classList.toggle('open',anyOpen);
+}
+function closeAll(except){
+  panels.forEach(p=>{
+    if(p===except) return;
+    p.panel.classList.remove('open');
+    p.trig.setAttribute('aria-expanded','false');
+    if(p.wrap) p.wrap.setAttribute('aria-hidden','true');
+  });
+  syncBackdrop();
+}
+function setPanel(p,open){
+  if(open) closeAll(p);
+  p.panel.classList.toggle('open',open);
+  p.trig.setAttribute('aria-expanded',open?'true':'false');
+  if(p.wrap) p.wrap.setAttribute('aria-hidden',open?'false':'true');
+  syncBackdrop();
+}
+panels.forEach(p=>{
+  p.trig.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=!p.panel.classList.contains('open');
+    setPanel(p,open);
+  });
+  const host=p.trig.closest('.nav-item');
+  if(host){
+    host.addEventListener('mouseenter',()=>{ if(window.innerWidth>980) setPanel(p,true) });
+  }
+});
+if(backdrop){ backdrop.addEventListener('click',()=>closeAll(null)); }
+navEl.addEventListener('mouseleave',()=>closeAll(null));
+document.addEventListener('click',e=>{
+  const insideTrigger=panels.some(p=>p.trig.contains(e.target));
+  const insidePanel=panels.some(p=>p.panel.contains(e.target));
+  if(!insideTrigger && !insidePanel) closeAll(null);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAll(null) });
+
+// Sector buttons (visual state + scroll the slider to first matching case)
+const sectorBtns=document.querySelectorAll('.sector-card');
+const slider=document.getElementById('casesSlider');
+const sectorNames={meteo:'Meteorologia',idro:'Idrologia',oceano:'Oceanografia',geo:'Geologia',tele:'Telecontrollo'};
+function setSector(key){
+  sectorBtns.forEach(b=>{
+    const on=b.dataset.sector===key;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  if(slider){
+    const target=slider.querySelector('.case-card[data-sector="'+key+'"]');
+    if(target){
+      slider.scrollTo({left:target.offsetLeft - slider.offsetLeft - 8, behavior:'smooth'});
+    }
+  }
+}
+sectorBtns.forEach(b=>b.addEventListener('click',()=>setSector(b.dataset.sector)));
+// Megamenu shortcuts → set sector
+document.querySelectorAll('[data-sector]').forEach(a=>{
+  if(a.tagName==='A'){
+    a.addEventListener('click',e=>{
+      const k=a.dataset.sector;
+      if(k && sectorNames[k]){
+        setSector(k);
+        closeAll(null);
+      }
+    });
+  }
+});
+
+// Case history slider: arrows + drag
+if(slider){
+  const prev=document.getElementById('casesPrev');
+  const next=document.getElementById('casesNext');
+  function step(){
+    const first=slider.querySelector('.case-card');
+    if(!first) return 320;
+    const styles=getComputedStyle(slider);
+    const gap=parseFloat(styles.columnGap||styles.gap)||20;
+    return first.getBoundingClientRect().width + gap;
+  }
+  function updateArrows(){
+    const max=slider.scrollWidth - slider.clientWidth - 2;
+    if(prev) prev.disabled=slider.scrollLeft<=2;
+    if(next) next.disabled=slider.scrollLeft>=max;
+  }
+  if(prev) prev.addEventListener('click',()=>slider.scrollBy({left:-step(),behavior:'smooth'}));
+  if(next) next.addEventListener('click',()=>slider.scrollBy({left:step(),behavior:'smooth'}));
+  slider.addEventListener('scroll',updateArrows,{passive:true});
+  window.addEventListener('resize',updateArrows);
+  requestAnimationFrame(updateArrows);
+
+  // Mouse drag (touch swipe handled natively by scroll)
+  let isDown=false, startX=0, startScroll=0, moved=0;
+  slider.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch') return; // let native scroll handle
+    isDown=true; moved=0;
+    startX=e.clientX; startScroll=slider.scrollLeft;
+    slider.classList.add('dragging');
+    slider.setPointerCapture(e.pointerId);
+  });
+  slider.addEventListener('pointermove',e=>{
+    if(!isDown) return;
+    const dx=e.clientX-startX;
+    moved=Math.abs(dx);
+    slider.scrollLeft=startScroll - dx;
+  });
+  function endDrag(e){
+    if(!isDown) return;
+    isDown=false;
+    slider.classList.remove('dragging');
+    try{slider.releasePointerCapture(e.pointerId)}catch(_){}
+  }
+  slider.addEventListener('pointerup',endDrag);
+  slider.addEventListener('pointercancel',endDrag);
+  // suppress click after drag
+  slider.addEventListener('click',e=>{
+    if(moved>6){ e.preventDefault(); e.stopPropagation(); moved=0; }
+  },true);
+}
+
+// Lang toggle (visual only)
+document.querySelectorAll('.lang button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.lang button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+    b.classList.add('active');b.setAttribute('aria-pressed','true');
+  });
+});
+</script>
+
+
+
+</body></html>
